@@ -1,6 +1,6 @@
 # Current Status
 
-Last reconciled on 2026-09-13 while integrating Visible Carry's focused-control Space ownership with the adopted fixed-multiplicand repeated-crank lesson and operable Controlled-Key recovery workbench.
+Last reconciled on 2026-12-12 while integrating the non-zero-remainder division lesson alongside the previously adopted Visible Carry keyboard ownership, fixed-multiplicand repeated-crank lesson and Controlled-Key recovery workbench.
 
 This file is the **current-state authority** for the repository. `ROADMAP.md` describes where the project should go; `IMPLEMENTATION_PLAN.md` is still useful as a dependency/design specification, but many of its checkboxes predate later implementation and must not be treated as the live task ledger.
 
@@ -13,7 +13,9 @@ This file is the **current-state authority** for the repository. `ROADMAP.md` de
 - GitHub Actions CI and a Pages deployment workflow.
 - Deterministic state/event/replay primitives under `src/core/`.
 - Golden carry fixtures under `fixtures/carry/`.
+- The 2026-12-12 integrated source tree passed clean install, typecheck, all 538 tests in 26 files, and production build (41 modules) on Node 24.24.0; see `docs/VERIFICATION.md` for scope.
 - Fresh 2026-09-13 combined-tree verification on Node 22.23.2: clean install, typecheck, all 525 tests across 25 files, and production build (40 modules) pass. Chromium passes 86 Space-ownership cases (72 actual-input / 14 synthetic), four Carry/Controlled-Key workflows, and four repeated-crank/direct/Controlled-Key/Carry workflows in English/Chinese at 1440px/390px. Exact local scope, production-asset identity and separately scoped historical checkpoints are retained in `docs/VERIFICATION.md`; these local checks do not certify deployment or later remote CI.
+- The separate division candidate's local verification (`docs/VERIFICATION.md`, 2026-09-14 UTC+8) adds the division contrast to main `dea32e0`: Windows Node 24.11.1 / npm 11.6.2 clean install, typecheck, all 520 tests across 25 files, production build (40 modules), and diff check pass. Four actual English/Chinese × desktop/narrow Chromium cases pass all 112 primary division-event advances plus keyboard/focus, stable status, scenario/reset and route/language persistence checks. The desktop-English case additionally passes bounded cross-exhibit isolation checks. These local checks do not certify remote Node 22 CI or deployment. Earlier repeated-crank/Controlled-Key verification remains separately recorded.
 
 Remote CI run `33437862103` passed for the previous operator-division checkpoint `7bebcea2d187f0ed2411de4098c846963df8b32a`. This status still does **not** substitute for CI on later commits.
 
@@ -56,7 +58,7 @@ The current browser shell contains non-empty routes or views for:
 - Visible Carry's background Space shortcut leaves native/custom interactive controls, editable contexts, already-canceled events, modifiers and IME composition with their own keyboard owner; Space activates the complete/reset/language buttons without a competing carry step;
 - interactive finite differences plus a separately stepped calculation→persistent-output responsibility flow;
 - interactive multiplication comparison with visitor-requested single turns and explicit carriage shift for the fixed-314 repeated path, constant 3/1/4 actuator settings, event snapshots and trace-derived summaries; the existing direct path retains its separate event/cycle stepping. Guide-controlled buttons are explicitly not historical interlocks;
-- interactive operator-division procedure for `8478 ÷ 314` exposing the negative residual in `OVERSHOOT_PENDING` before detection makes add-back correction legal;
+- interactive operator-division contrast retaining `8478 ÷ 314` and adding `1000 ÷ 64`: the existing core exposes pending overshoot, detection, add-back and quotient correction, then the explicit result of 15 with remainder 40. Two selectable P/M traces distinguish the first residual 40 from the corrected 40, show current operation counts separately from inspection events, preserve route/language progress, and restore keyboard focus with a stable status node;
 - interactive controls area with setting–crank interlock, an operator-controlled incomplete-key-stroke workbench, and independently stepped result/revolution-register lifecycle scenarios, each preserving source/P/M boundaries; the key workbench accepts normal/interrupted strokes, permits rejected-input/early-release experiments, exposes nested place-value/carry events, and replays the visitor's actual accepted history without permitting operations on historical views;
 - interactive output-contract lesson exposing `+12, +8, SUBTOTAL, +5, TOTAL`, persistent record versus accumulator state, and source-separated register/listing/Difference Engine comparisons;
 - Curta;
