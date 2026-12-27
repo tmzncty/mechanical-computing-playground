@@ -107,7 +107,7 @@ function shell(title: Copy, subtitle: Copy, body: string, home = false) {
   document.querySelector('#language-toggle')?.addEventListener('click', () => {
     locale = locale === 'en' ? 'zh' : 'en';
     localStorage.setItem('mechanical-locale', locale);
-    render();
+    render(false);
     document.getElementById('language-toggle')?.focus({ preventScroll: true });
   });
 }
@@ -788,7 +788,7 @@ function about() {
   );
 }
 
-function render() {
+function render(enteringRoute = true) {
   const path = location.hash.slice(1) || '/';
   const divisionAnnouncement = document.getElementById('division-announcement');
   if (path !== '/division' && divisionAnnouncement) divisionAnnouncement.textContent = '';
@@ -819,13 +819,13 @@ function render() {
     );
     mountPolar(document.getElementById('polar')!, t);
   }
-  else if (path === '/planimeter') {
+  else if (path === '/planimeter' || path === '/planimeter/lake') {
     shell(
-      { en: 'Measure a field by its edge', zh: '沿着地界量面积' },
+      { en: 'Trace an outline with a linear planimeter', zh: '用直线式求积仪量面积' },
       { en: 'Follow the tracer T as the pivot P moves along its rail. Watch wheel W change direction, or draw your own outline.', zh: '描针 T 沿边界走，支点 P 只能沿导轨移动。看看量轮 W 在哪一段倒转，也可以自己画一块地。' },
       '<div id="planimeter"></div>',
     );
-    mountPlanimeter(document.getElementById('planimeter')!, t);
+    mountPlanimeter(document.getElementById('planimeter')!, t, enteringRoute && path === '/planimeter/lake');
   }
   else if (path === '/circle-test') {
     shell(

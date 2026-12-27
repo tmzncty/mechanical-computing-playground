@@ -1,10 +1,12 @@
 import { assertStableEnumerableDataTree, traceValuesEqual } from '../../core/trace';
+import { lake } from './lake';
 
 export type Point = readonly [number, number];
 export const LENGTH = 10;
 export const MAX_POINTS = 512;
 export const MOUNTS = [2.5, 5, 7.5] as const;
 export const SHAPES = {
+  lake,
   field: [[2, 2], [12, 2], [12, 5], [8, 5], [8, 8], [2, 8]],
   triangle: [[2, 2], [12, 2], [7, 8]],
   crossing: [[2, 2], [12, 8], [2, 8], [12, 2]],

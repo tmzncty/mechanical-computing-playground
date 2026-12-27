@@ -98,3 +98,26 @@ describe('linear planimeter', () => {
     }
   });
 });
+
+describe('illustrated shoreline', () => {
+  const path = { ...field, vertices: SHAPES.lake };
+
+  it('keeps the area blank until the last segment and replays the lake', () => {
+    const edges = path.vertices.length;
+    expect(edges).toBe(50);
+    expect(inspect(path, edges - 1).area).toBeNull();
+    const closed = inspect(path, edges);
+    expect(closed.events.at(-1)?.type).toBe('CLOSE');
+    expect(replayMeasurement(JSON.parse(JSON.stringify(closed)))).toEqual(closed);
+  });
+
+  it.each(MOUNTS)('matches the signed polygon area at mount %s', mount => {
+    const polygon = path.vertices.reduce((total, [x, y], i, points) => {
+      const [a, b] = points[(i + 1) % points.length];
+      return total + (x * b - y * a) / 2;
+    }, 0);
+    expect(polygon).toBeCloseTo(43.310376, 10);
+    expect(measure({ ...path, mount }).area).toBeCloseTo(polygon, 10);
+    expect(measure(reversePath({ ...path, mount })).area).toBeCloseTo(-polygon, 10);
+  });
+});

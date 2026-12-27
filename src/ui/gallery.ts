@@ -1,5 +1,4 @@
-import { inspect, SHAPES } from '../exhibits/planimeter';
-import { plate } from '../exhibits/planimeter/plate';
+import { shoreline } from '../exhibits/planimeter/lake';
 
 type T = (en: string, zh: string) => string;
 type Entry = [string, string, string];
@@ -44,6 +43,7 @@ function mark() {
 }
 
 export function navigation(t: T, active: string) {
+  if (active === '/planimeter/lake') active = '/planimeter';
   const link = ([href, name]: Entry) => `<a href="#${href}" ${active===href?'aria-current="page"':''}>${name}</a>`;
   return `<div class="mc-bar">
     <a class="mc-brand" href="#/">${mark()}<span>${t('Mechanical Computing', '机械计算游乐场')}<small>${t('PLAYGROUND', 'MECHANICAL COMPUTING')}</small></span></a>
@@ -74,18 +74,24 @@ export function bindMenu(root: HTMLElement) {
 
 export function gallery(t: T) {
   const groups = catalogue(t);
-  const preview = inspect({ vertices: SHAPES.field, closed: true, mount: 5 }, 4);
   return `<section class="mc-feature">
     <div class="mc-invite">
-      <p class="mc-label">${t('INSTRUMENT 01   /   PLANIMETER', '展品 01　/　直线式求积仪')}</p>
-      <h1>${t('Trace a line.<br>Measure an area.', '沿着地界走一圈，<br>就能量出面积？')}</h1>
-      <p>${t('Guide the brass arm around a field. The little wheel adds and subtracts as it rolls. Close the loop to read the area.', '让描针沿着边界走，看杆上的量轮时而前进，时而倒转。回到起点时，轮子就记下了这块地有多大。')}</p>
-      <a class="mc-enter" href="#/planimeter">${t('Try the planimeter','动手量一量')}　→</a>
-      <div class="mc-nearby"><a href="#/polar">${t('Try the polar arm','换成极式求积仪')} →</a><a href="#/patch">${t('Wire a feedback loop','自己接反馈线')} →</a></div>
+      <p class="mc-label">${t('PLATE 01　/　PLANIMETERS', '图版 01　/　求积仪')}</p>
+      <h1>${t('How big is<br>this lake?', '沿湖走一圈，<br>湖面有多大？')}</h1>
+      <p>${t('A little wheel rolls back and forth as you trace the shore. Complete the loop and multiply its net travel by the arm length to get the area.', '描针沿着湖岸走，量轮忽进忽退。回到起点时，用杆长乘上量轮的净滚距，就能算出面积。')}</p>
+      <a class="mc-enter" href="#/planimeter/lake">${t('Trace the lake','动手量这片湖')}　→</a>
+      <div class="mc-nearby"><a href="#/polar">${t('Explore the polar arm','看看画里的极式求积仪')} →</a><a href="#/patch">${t('Patch bench','接线实验台')} →</a></div>
     </div>
-    <a class="mc-preview" href="#/planimeter" aria-label="${t('Open the planimeter','打开求积仪')}">
-      <svg viewBox="0 0 600 320" aria-hidden="true">${plate(preview, SHAPES.field, t)}</svg>
-      <div><span>${t('STEP','描边')} 04 / 06</span><span>∑ s = ${preview.roll.toFixed(3)}</span><span>${t('OPEN','尚未闭合')}</span></div>
+    <a class="mc-preview" href="#/planimeter/lake">
+      <div>
+        <img src="./lake-desk.webp" width="1536" height="1024" fetchpriority="high"
+          alt="${t('A black cat watches a brass polar planimeter on a lamplit map.', '灯下，一只黑猫正看着地图上的黄铜极式求积仪。')}">
+        <svg viewBox="0 0 1536 1024" aria-hidden="true">
+          <polygon points="${shoreline.join(' ')}" fill="#4bcfba44" stroke="#fff5b7" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>${t('Illustration · Polar planimeter','情境插画 · 极式求积仪')}</span>
+      <span>${t('Trace with a linear arm','用直线式描岸线')} →</span>
     </a>
   </section>
   <div class="mc-directory"><h2>${t('Exhibits','逛逛展厅')}</h2>

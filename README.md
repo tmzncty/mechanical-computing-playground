@@ -220,6 +220,8 @@ machines/<name>/
 
 **极式求积仪**　打开 `#/polar`，把极点从圈外移到圈内。观察量轮、铰点和校正量，再试半径 5、轮位 2 的零圆。[量轮没转，面积从哪儿来？](research/polar-planimeter.md) 对读 Amsler 手册和 1911 年的面积推导。
 
+**灯下量湖**　点首页插画，或打开 `#/planimeter/lake`。拖动滑杆沿湖岸走完 50 段，再点“反向”。图中是极式求积仪的情境插画，操作台用直线式求积仪。湖岸取自插画，遮挡处用折线近似，右侧在画框处闭合。读数只表示这块多边形的有向面积，单位是平方格。
+
 **直线式求积仪**　打开 `#/planimeter`，沿折角地块走一圈。量轮先倒转两格，绕完却净滚了 4.8 格。换个轮位再试，看看哪一段的滚距变了。也可以自己落点、用手指描线或输入坐标，闭合后反向复测。[《地界走了一圈，轮子量到了什么？》](research/linear-planimeter.md) 从轮心位移推导滚距，并解释交叉轮廓的面积为何可能抵消。
 
 `#/continuous` 把两个输入量的加法关系、独立坐标推进、积分贡献与描迹输出做成可单步、可重放的 P/M 检查链。Smithsonian 组件记录只支持历史部件角色；本仓的连接、数值和停格式顺序不是 Bush Differential Analyzer 的几何或真实时序。研究入口：[`research/differential-analyzer.md`](research/differential-analyzer.md)。
