@@ -4,6 +4,8 @@
 
 ## Next up
 
+- [x] Add a linear planimeter with signed rolling, explicit closure and a custom tracing surface. Make all 16 destinations reachable from the grouped home and shared menu.
+
 - [x] Connect the UCRL disk relation and circle-test setup to a tested bilingual feedback exhibit. Compare closure and radius at equal drive settings.
 
 - [ ] Migrate new/edited research notes to the two-axis policy in `docs/EVIDENCE_POLICY.md`; do not extend the old A–D scale into new domains.

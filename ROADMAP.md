@@ -268,6 +268,8 @@ Do not invent a new instruction set.
 
 # Track R6 — Continuous mechanical computing
 
+The [linear planimeter](research/linear-planimeter.md) adds boundary tracing and signed area. A future polar comparison should test the extra contribution when the pivot path encloses area before attempting historical dial geometry.
+
 **Status** — Single-integrator flow and the [paired UCRL circle test](research/circle-test.md) are implemented. The latter connects the signed disk offset to a closed feedback loop. Measured error models and MIT-specific geometry remain open.
 
 Start from Smithsonian's mechanical integrator / differential analyzer material and distinguish:

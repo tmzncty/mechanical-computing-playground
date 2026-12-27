@@ -30,6 +30,9 @@ import { evidenceBadge, evidencePanel } from './ui/evidence';
 import { pageOwnsSpace } from './ui/keyboard';
 import './style.css';
 import './direct-multiplier.css';
+import { mountPlanimeter } from './exhibits/planimeter/view';
+import { bindMenu, gallery, navigation } from './ui/gallery';
+import './ui/gallery.css';
 
 type Locale = 'en' | 'zh';
 type Copy = { en: string; zh: string };
@@ -77,25 +80,6 @@ let back: StageAState = evaluate({ x1: 2, x2: 3, w1: 0, w2: 0, target: 10, learn
 let phaseMachine: PhaseMachineState = createPhaseMachine(back);
 let backPreset = 'stable';
 
-const routes: Array<[string, Copy]> = [
-  ['/', { en: 'Start here', zh: '从这里开始' }],
-  ['/visible-carry', { en: 'Carry', zh: '进位' }],
-  ['/finite-difference', { en: 'Differences', zh: '差分' }],
-  ['/multiplication', { en: 'Multiplication', zh: '乘法' }],
-  ['/division', { en: 'Division', zh: '除法' }],
-  ['/controls', { en: 'Controls', zh: '互锁' }],
-  ['/output-contracts', { en: 'Output', zh: '输出' }],
-  ['/arithmetic-labor', { en: 'Operator work', zh: '操作分工' }],
-  ['/source-atlas', { en: 'Source atlas', zh: '史料图谱' }],
-  ['/curta', { en: 'Curta', zh: 'Curta' }],
-  ['/analytical-engine', { en: 'Analytical Engine', zh: '分析机' }],
-  ['/continuous', { en: 'Integration', zh: '积分' }],
-  ['/circle-test', { en: 'Circle test', zh: '画圆试验' }],
-  ['/mechanical-error-control', { en: 'Error control', zh: '误差控制' }],
-  ['/hand-crank-backprop', { en: 'Learning', zh: '机器学习' }],
-  ['/about', { en: 'About', zh: '关于' }],
-];
-
 const carryState = () => carryTrace.events.slice(0, carryIndex).reduce(reduceDecimalRegisterEvent, createDecimalRegister(carryTrace.initialState.digits));
 const esc = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const eventName = (name: string) => ({ CRANK_BEGIN: t('crank begins', '曲柄开始'), WHEEL_STEP: t('number wheel moves', '数字轮转动'), CARRY_PENDING: t('carry is waiting', '进位待传递'), CARRY_PROPAGATED: t('carry passes left', '进位向左传递'), CARRY_OUT: t('carry leaves register', '最高位溢出'), CRANK_END: t('crank ends', '曲柄结束') }[name] ?? name);
@@ -105,14 +89,23 @@ function structureCard(title: Copy, body: Copy, level: 'KNOWN' | 'INFERRED' | 'T
   return `<div class="structure-card">${evidenceBadge(level, locale)}<h3>${copy(title)}</h3><p>${copy(body)}</p></div>`;
 }
 
-function shell(title: Copy, subtitle: Copy, body: string) {
+function shell(title: Copy, subtitle: Copy, body: string, home = false) {
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
   document.title = `${copy(title)} · ${t('Mechanical Computing Playground', '机械计算游乐场')}`;
-  root.innerHTML = `<header class="site-header"><div><p class="eyebrow">${t('MECHANICAL COMPUTING PLAYGROUND', '机械计算游乐场')}</p><h1>${copy(title)}</h1><p class="lede">${copy(subtitle)}</p></div><button class="language" id="language-toggle" type="button">${t('中文', 'English')}</button><nav aria-label="${t('Exhibits', '展品导航')}">${routes.map(([href, label]) => `<a class="${location.hash === `#${href}` || (!location.hash && href === '/') ? 'current' : ''}" href="#${href}">${copy(label)}</a>`).join('')}</nav></header>${body}<footer>${t('Numbers are not magic here: every result comes from visible, testable steps.', '这里的数字不是魔法：每个结果都来自看得见、可测试的步骤。')}<br><small>${t('GRADE D means a teaching model, not a claim of exact historical construction.', '“D 级”表示教学模型，不代表对历史机器结构的精确复原。')}</small></footer>`;
+  const path = location.hash.slice(1) || '/';
+  root.classList.toggle('mc-home', home);
+  root.innerHTML = `<header class="site-header">${navigation(t, path)}
+    ${home ? '' : `<div class="mc-heading"><h1>${copy(title)}</h1><p class="lede">${copy(subtitle)}</p></div>`}
+  </header>${body}<footer><a href="#/">${t('Mechanical Computing Playground','机械计算游乐场')}</a>
+    <a href="#/source-atlas">${t('Sources','史料图谱')}</a>
+    <a href="https://github.com/tmzncty/mechanical-computing-playground">GitHub ↗</a>
+    <small>${t('P and legacy D mark teaching models.','P 与旧版 D 标记均指教学模型。')}</small></footer>`;
+  bindMenu(root);
   document.querySelector('#language-toggle')?.addEventListener('click', () => {
     locale = locale === 'en' ? 'zh' : 'en';
     localStorage.setItem('mechanical-locale', locale);
     render();
+    document.getElementById('language-toggle')?.focus({ preventScroll: true });
   });
 }
 
@@ -126,11 +119,9 @@ function scene(icon: string, modernTitle: Copy, modernText: Copy, oldTitle: Copy
 
 function overview() {
   shell(
-    { en: 'Where did the answer come from?', zh: '计算器按一下就出答案——答案从哪来？' },
-    { en: 'Modern calculators hide the work. Mechanical computers let us watch a number being made.', zh: '现代计算器把过程藏起来；机械计算让我们亲眼看到一个数字是怎样被“做”出来的。' },
-    `<section class="hero-explainer"><div class="comparison"><div class="machine modern"><span class="machine-label">${t('MODERN CALCULATOR', '现代计算器')}</span><div class="screen">99 + 1</div><div class="mystery">?</div><div class="screen answer">100</div><p>${t('Tap a key. The inside is hidden.', '按一下键，内部过程看不见。')}</p></div><div class="versus">→</div><div class="machine mechanical"><span class="machine-label">${t('MECHANICAL VIEW', '机械视角')}</span><div class="mini-wheels"><i>0</i><i>0</i><i>9</i><i>9</i></div><div class="motion-arrow">↻ → ⚙ → ⚙ →</div><div class="mini-wheels result"><i>0</i><i>1</i><i>0</i><i>0</i></div><p>${t('Turn, carry, turn: every movement is visible.', '转动、进位、再转动：每个动作都看得见。')}</p></div></div></section>
-    <section><h2>${t('Do not study it. Pick a familiar job.', '先别学原理。选一个你做过的实际任务。')}</h2><p class="plain">${t('Every room starts with something modern people already do. You get one mission and one button. The old machine is introduced only after the problem makes sense.', '每个展厅都从现代人做过的事情开始。你只会收到一个任务、一个该按的按钮；先明白问题，再认识老机器。')}</p><div class="journey"><a href="#/visible-carry"><b>1</b><span>🛒 ${t('Shop checkout', '超市结账')}</span><small>${t('A total rises from ¥99 to ¥100', '总价从 99 元变成 100 元')}</small></a><a href="#/finite-difference"><b>2</b><span>📦 ${t('Stacking boxes', '堆放纸箱')}</span><small>${t('Predict how many fit in a square display', '预测方阵展示需要多少箱')}</small></a><a href="#/multiplication"><b>3</b><span>🧾 ${t('Bulk order', '批量订货')}</span><small>${t('27 cartons, 314 items each', '27 箱，每箱 314 件')}</small></a><a href="#/division"><b>4</b><span>➗ ${t('Share a stock count', '分配库存')}</span><small>${t('Build 8478 ÷ 314 by operator steps', '用操作步骤做出 8478 ÷ 314')}</small></a><a href="#/controls"><b>5</b><span>🔒 ${t('Protect one cycle', '保护一次运算')}</span><small>${t('See why setting locks during a crank', '观察曲柄运转时为何锁住设定')}</small></a><a href="#/hand-crank-backprop"><b>6</b><span>📱 ${t('Auto-brightness', '手机自动亮度')}</span><small>${t('A bad guess learns from your correction', '猜错后根据你的纠正学习')}</small></a><a href="#/circle-test"><b>7</b><span>◎ ${t('Draw a circle', '画一个圆')}</span><small>${t('Check a pair of integrators with one pen', '用一支笔检验两台积分器')}</small></a></div></section>
-    <section><h2>${t('A tiny symbol guide', '先认识这些简单符号')}</h2><div class="symbol-guide"><div><b>↻</b><span>${t('turn a crank', '转动曲柄')}</span></div><div><b>⚙</b><span>${t('a part moves another part', '一个零件带动另一个')}</span></div><div><b>→</b><span>${t('value or motion travels', '数值或动作向前传递')}</span></div><div><b>Δ</b><span>${t('difference between neighbors', '相邻数字之间的差')}</span></div><div><b>∫</b><span>${t('keep accumulating small amounts', '不断累积微小的量')}</span></div><div><b>∂</b><span>${t('how sensitive a result is', '结果对某个量有多敏感')}</span></div></div></section>`
+    { en: 'Explore the collection', zh: '展厅首页' },
+    { en: '', zh: '' },
+    gallery(t), true,
   );
 }
 
@@ -809,6 +800,14 @@ function render() {
   else if (path === '/curta') curta();
   else if (path === '/analytical-engine') analytical();
   else if (path === '/continuous') continuous();
+  else if (path === '/planimeter') {
+    shell(
+      { en: 'Measure a field by its edge', zh: '沿着地界量面积' },
+      { en: 'Follow the tracer T as the pivot P moves along its rail. Watch wheel W change direction, or draw your own outline.', zh: '描针 T 沿边界走，支点 P 只能沿导轨移动。看看量轮 W 在哪一段倒转，也可以自己画一块地。' },
+      '<div id="planimeter"></div>',
+    );
+    mountPlanimeter(document.getElementById('planimeter')!, t);
+  }
   else if (path === '/circle-test') {
     shell(
       { en: 'Did the pen draw a circle?', zh: '笔尖回到起点，就画圆了吗？' },
@@ -823,7 +822,14 @@ function render() {
   else overview();
 }
 
-addEventListener('hashchange', render);
+addEventListener('hashchange', () => {
+  render();
+  window.scrollTo(0, 0);
+});
+document.addEventListener('click', e => {
+  const menu = root.querySelector<HTMLDetailsElement>('.mc-menu[open]');
+  if (menu && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+});
 addEventListener('keydown', (event) => {
   if (location.hash === '#/visible-carry' && pageOwnsSpace(event)) {
     event.preventDefault();
