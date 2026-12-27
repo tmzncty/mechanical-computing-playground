@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { connect, INPUTS, LIMIT, PATCHES, patchFrame, replayPatch, runPatch, STEPS, type Patch } from '../src/exhibits/patch';
+import { connect, feedbackPatch, INPUTS, LIMIT, PATCHES, patchFrame, replayPatch, runPatch, STEPS, type Patch } from '../src/exhibits/patch';
 
 describe('patchable integrator pair', () => {
   it('tracks the circle analytic solution with simultaneous integration', () => {
@@ -76,5 +76,31 @@ describe('patchable integrator pair', () => {
     expect(()=>replayPatch(changed)).toThrow();
     run.events[10].state.t = 0;
     expect(()=>replayPatch(run)).toThrow();
+  });
+});
+
+describe('illustrated feedback experiment', () => {
+  it('removes only B while keeping both integrators and the summer connected', () => {
+    const open = feedbackPatch(false);
+    expect(open).toEqual({ ...PATCHES.damped, leads: { ...PATCHES.damped.leads, b: null } });
+    expect(open.leads.dx?.source).toBe('S');
+    expect(feedbackPatch(true)).toEqual(PATCHES.damped);
+  });
+
+  it('retains the unit radius at every open-B sample', () => {
+    const { points } = patchFrame(runPatch(feedbackPatch(false)), STEPS);
+    expect(points).toHaveLength(241);
+    for (const p of points) {
+      expect(Math.hypot(p.x, p.y)).toBeCloseTo(1, 7);
+      expect(p.sum).toBeCloseTo(-p.y, 10);
+    }
+  });
+
+  it('returns to the same contracting trace after reconnection', () => {
+    const restored = connect(feedbackPatch(false), 'b', { source: 'X', gain: -0.5 });
+    const run = runPatch(feedbackPatch(true));
+    expect(runPatch(restored)).toEqual(run);
+    const { current } = patchFrame(run, STEPS);
+    expect(Math.hypot(current.x, current.y)).toBeCloseTo(0.219, 3);
   });
 });

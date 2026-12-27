@@ -1,4 +1,5 @@
 import { shoreline } from '../exhibits/planimeter/lake';
+import { feedbackPlate } from './feedback';
 
 type T = (en: string, zh: string) => string;
 type Entry = [string, string, string];
@@ -43,6 +44,7 @@ function mark() {
 }
 
 export function navigation(t: T, active: string) {
+  if (active.startsWith('/patch/')) active = '/patch';
   if (active === '/planimeter/lake') active = '/planimeter';
   const link = ([href, name]: Entry) => `<a href="#${href}" ${active===href?'aria-current="page"':''}>${name}</a>`;
   return `<div class="mc-bar">
@@ -72,11 +74,8 @@ export function bindMenu(root: HTMLElement) {
   });
 }
 
-export function gallery(t: T) {
-  const groups = catalogue(t);
-  return `<section class="mc-feature">
-    <div class="mc-invite">
-      <p class="mc-label">${t('PLATE 01　/　PLANIMETERS', '图版 01　/　求积仪')}</p>
+function lakePlate(t: T) {
+  return `<div class="mc-invite">
       <h1>${t('How big is<br>this lake?', '沿湖走一圈，<br>湖面有多大？')}</h1>
       <p>${t('A little wheel rolls back and forth as you trace the shore. Complete the loop and multiply its net travel by the arm length to get the area.', '描针沿着湖岸走，量轮忽进忽退。回到起点时，用杆长乘上量轮的净滚距，就能算出面积。')}</p>
       <a class="mc-enter" href="#/planimeter/lake">${t('Trace the lake','动手量这片湖')}　→</a>
@@ -92,8 +91,16 @@ export function gallery(t: T) {
       </div>
       <span>${t('Illustration · Polar planimeter','情境插画 · 极式求积仪')}</span>
       <span>${t('Trace with a linear arm','用直线式描岸线')} →</span>
-    </a>
-  </section>
+    </a>`;
+}
+
+export function gallery(t: T, feedback = false) {
+  const groups = catalogue(t);
+  return `<nav class="mc-plates" aria-label="${t('Illustrated experiments','图版实验')}">
+    <a href="#/" ${!feedback?'aria-current="page"':''}><span>01</span> ${t('Trace the lake','灯下量湖')}</a>
+    <a href="#/feedback" ${feedback?'aria-current="page"':''}><span>02</span> ${t('Feedback','猫与示波器')}</a>
+  </nav>
+  <section class="mc-feature">${feedback ? feedbackPlate(t) : lakePlate(t)}</section>
   <div class="mc-directory"><h2>${t('Exhibits','逛逛展厅')}</h2>
     <span>${t('4 collections','四个展区')} · ${groups.reduce((n,g)=>n+g.entries.length,0)} ${t('stops','个入口')}</span></div>
   <div class="mc-groups">${groups.map((g,i)=>`<section>

@@ -31,6 +31,7 @@ import { pageOwnsSpace } from './ui/keyboard';
 import './style.css';
 import './direct-multiplier.css';
 import { mountPlanimeter } from './exhibits/planimeter/view';
+import { bindFeedback } from './ui/feedback';
 import { bindMenu, gallery, navigation } from './ui/gallery';
 import './ui/gallery.css';
 import { mountPolar } from './exhibits/polar/view';
@@ -120,12 +121,13 @@ function scene(icon: string, modernTitle: Copy, modernText: Copy, oldTitle: Copy
   return `<div class="scene"><div class="scene-now"><span class="scene-time">${t('YOU, TODAY', '今天的你')}</span><b>${icon} ${copy(modernTitle)}</b><p>${copy(modernText)}</p></div><div class="scene-bridge"><span>⇄</span><small>${t('same problem', '同一个问题')}</small></div><div class="scene-then"><span class="scene-time">${t('BEFORE ELECTRONICS', '没有电子芯片的年代')}</span><b>⚙ ${copy(oldTitle)}</b><p>${copy(oldText)}</p></div></div>`;
 }
 
-function overview() {
+function overview(feedback = false) {
   shell(
-    { en: 'Explore the collection', zh: '展厅首页' },
+    feedback ? { en: 'The feedback wire', zh: '猫与示波器' } : { en: 'Explore the collection', zh: '展厅首页' },
     { en: '', zh: '' },
-    gallery(t), true,
+    gallery(t, feedback), true,
   );
+  if (feedback) bindFeedback(root,t);
 }
 
 function carryDiagram(digits: number[]) {
@@ -803,13 +805,16 @@ function render(enteringRoute = true) {
   else if (path === '/curta') curta();
   else if (path === '/analytical-engine') analytical();
   else if (path === '/continuous') continuous();
-  else if (path === '/patch') {
+  else if (path === '/feedback') overview(true);
+  else if (path === '/patch' || path === '/patch/damped' || path === '/patch/open-b') {
+    const entry = path === '/patch' ? undefined : path === '/patch/damped' ? 'damped' : 'open-b';
     shell(
       { en: 'Wire an analog computer', zh: '给模拟计算机接线' },
-      { en: 'Two integrators, one summer and a signal source. Unplug B and watch the spiral turn into a circle.', zh: '两台积分器、一个加法器、一个函数源。先点右边的 B 拔掉反馈线，看看螺旋会变成什么。' },
-      '<div id="patch"></div>',
+      entry ? { en: 'This copy starts with the illustrated wiring. Switch to the regular patch bench to resume your own circuit.', zh: '这里从插画的接线开始，改动只留在这次实验。回到常规接线实验台，就能接着玩原来的电路。' }
+        : { en: 'Two integrators, one summer and a signal source. Unplug B and watch the spiral turn into a circle.', zh: '两台积分器、一个加法器、一个函数源。先点右边的 B 拔掉反馈线，看看螺旋会变成什么。' },
+      (entry ? `<div class="mc-nearby"><a href="#/feedback">← ${t('Back to the illustration','回到插画')}</a><a href="#/patch">${t('My patch bench','常规接线实验台')} →</a></div>` : '') + '<div id="patch"></div>',
     );
-    mountPatch(document.getElementById('patch')!, t);
+    mountPatch(document.getElementById('patch')!, t, entry, enteringRoute);
   }
   else if (path === '/polar') {
     shell(

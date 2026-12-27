@@ -1,5 +1,13 @@
 # Verification record
 
+## 2026-12-27 — illustrated feedback
+
+Base `abc18a05d6ae4245753557b8be3452bdd2e395cf`. Node 24.24.0 and unchanged dependencies. Typecheck, 587 tests in 30 files, production build (57 modules) and diff whitespace check passed. Three new cases check that only B changes, all 241 open-B samples remain on the unit circle within numerical tolerance, and reconnecting the lead restores the full damped trace.
+
+Local headless Chromium exercised Chinese and English at 320, 390, 768, 1024, 1440 and 3840 CSS pixels. Checked image decode, trace point count, keyboard and emulated touch toggles, both transfers, B reconnection, locale retention, independent regular-bench wiring and initial values, lake closure and horizontal overflow. The checks do not establish physical handset performance.
+
+The AI-generated setting in `public/feedback-desk.webp` is fictional (P). Only the highlighted B lead is switchable in this scene. The socket layout has no historical meaning. The XY points and final radius use the [patch bench model](../research/patch-bench.md), on equal scales in both states.
+
 ## 2026-12-27 — illustrated lake
 
 Base `a31ae0b95b2bf98aac1d57c3aa5201bfc7b591c4`. Node 24.24.0, unchanged dependencies. Typecheck, 584 tests in 30 files, production build (56 modules) and whitespace check passed. Four new cases verify closure, replay, signed area against the shoelace sum, both directions and all three wheel mounts.
