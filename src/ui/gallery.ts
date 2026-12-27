@@ -8,6 +8,8 @@ interface Group { title: string; entries: Entry[] }
 function catalogue(t: T): Group[] {
   return [
     { title: t('Continuous motion', '连续量与轨迹'), entries: [
+      ['/patch', t('Analog patch bench', '模拟计算实验台'), t('Unplug a lead to change the curve', '拔掉一根线，让螺旋变成圆')],
+      ['/polar', t('Polar planimeter', '极式求积仪'), t('Measure a circle with zero roll', '量轮没转，面积从哪里来？')],
       ['/planimeter', t('Linear planimeter', '直线式求积仪'), t('Trace the edge of a plot', '描一圈地界，读出面积')],
       ['/continuous', t('Integration', '机械积分'), t('Watch two inputs accumulate', '把两根轴的输入加起来再积分')],
       ['/circle-test', t('Circle test', '画圆试验'), t('Drive two axes with feedback', '两台积分器能画出一个圆吗？')],
@@ -46,6 +48,7 @@ export function navigation(t: T, active: string) {
   return `<div class="mc-bar">
     <a class="mc-brand" href="#/">${mark()}<span>${t('Mechanical Computing', '机械计算游乐场')}<small>${t('PLAYGROUND', 'MECHANICAL COMPUTING')}</small></span></a>
     <nav aria-label="${t('Exhibits','展品导航')}">
+      <a class="mc-short" href="#/patch">${t('Patch bench','接线实验台')}</a>
       <a class="mc-short" href="#/continuous">${t('Integration','积分')}</a>
       <a class="mc-short" href="#/circle-test">${t('Circle test','画圆试验')}</a>
       <details class="mc-menu"><summary>${t('All exhibits','展品目录')} <span aria-hidden="true">⌄</span></summary>
@@ -78,6 +81,7 @@ export function gallery(t: T) {
       <h1>${t('Trace a line.<br>Measure an area.', '沿着地界走一圈，<br>就能量出面积？')}</h1>
       <p>${t('Guide the brass arm around a field. The little wheel adds and subtracts as it rolls. Close the loop to read the area.', '让描针沿着边界走，看杆上的量轮时而前进，时而倒转。回到起点时，轮子就记下了这块地有多大。')}</p>
       <a class="mc-enter" href="#/planimeter">${t('Try the planimeter','动手量一量')}　→</a>
+      <div class="mc-nearby"><a href="#/polar">${t('Try the polar arm','换成极式求积仪')} →</a><a href="#/patch">${t('Wire a feedback loop','自己接反馈线')} →</a></div>
     </div>
     <a class="mc-preview" href="#/planimeter" aria-label="${t('Open the planimeter','打开求积仪')}">
       <svg viewBox="0 0 600 320" aria-hidden="true">${plate(preview, SHAPES.field, t)}</svg>

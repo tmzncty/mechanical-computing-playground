@@ -268,7 +268,9 @@ Do not invent a new instruction set.
 
 # Track R6 — Continuous mechanical computing
 
-The [linear planimeter](research/linear-planimeter.md) adds boundary tracing and signed area. A future polar comparison should test the extra contribution when the pivot path encloses area before attempting historical dial geometry.
+The [linear planimeter](research/linear-planimeter.md) adds boundary tracing and signed area. The [polar comparison](research/polar-planimeter.md) now measures two arm windings and exposes the zero-circle correction. Next investigate an identified instrument and its actual scale before reproducing dial geometry.
+
+The [patch bench](research/patch-bench.md) connects ideal integrators, a summer, a constant and a function source. A further extension could compare an operator-traced input curve with a prescribed waveform.
 
 **Status** — Single-integrator flow and the [paired UCRL circle test](research/circle-test.md) are implemented. The latter connects the signed disk offset to a closed feedback loop. Measured error models and MIT-specific geometry remain open.
 

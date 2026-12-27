@@ -113,7 +113,7 @@ export function mountCircleTest(host: HTMLElement, t: Translate) {
       <p><a href="https://escholarship.org/content/qt6k39z6ns/qt6k39z6ns.pdf#page=17">H/E1 · UCRL-1717 §3A, pp. 15–17, Fig. 9 ↗</a> · <a href="https://escholarship.org/content/qt6k39z6ns/qt6k39z6ns.pdf#page=67">H/E1 · UCRL-1717 §4J, pp. 64–66, Fig. 19 ↗</a></p>
       <p>${t('P/M · The original 1/50 scale cancels the drive scale 50. The second and third settings are invented comparisons. All runs stop at x = 2π. The 120 intervals are viewing marks. No backlash, slippage or physical tolerances are simulated.',
         'P/M · 原图中的 1/50 与驱动倍率 50 抵消。后两组倍率是为对照另设的。三次都停在 x = 2π，120 格只供读数。模型没有模拟回差、打滑或实机公差。')}</p>
-      <p><a href="#/continuous">${t('Try a single integrator', '试试单个积分器')}</a> · <a href="https://github.com/tmzncty/mechanical-computing-playground/blob/main/research/circle-test.md">${t('Read the derivation and source notes', '查看推导和史料考证')}</a></p>
+      <p><a href="#/patch">${t('Wire your own loop','自己接反馈线')}</a> · <a href="#/continuous">${t('Try a single integrator', '试试单个积分器')}</a> · <a href="https://github.com/tmzncty/mechanical-computing-playground/blob/main/research/circle-test.md">${t('Read the derivation and source notes', '查看推导和史料考证')}</a></p>
     </section>`;
 
   const find = (selector: string) => host.querySelector<HTMLElement>(selector)!;

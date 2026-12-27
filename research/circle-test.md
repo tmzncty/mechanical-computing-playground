@@ -2,6 +2,8 @@
 
 [动手画圆](https://tmzncty.github.io/mechanical-computing-playground/#/circle-test) · [单个积分器](differential-analyzer.md) · [计算模型](../src/exhibits/circle-test/index.ts) · [检验用例](../tests/circle-test.test.ts)
 
+在[模拟计算实验台](patch-bench.md)上可以亲自改动两路反馈，或把给定的余弦波连续积分两次，比较两种画圆的方法。
+
 两台积分器分别调好再接起来，怎么知道它们合不合拍？
 
 1952 年，Earl G. Sorensen 在一份微分分析机维护报告里给了一个很经济的办法。让一台管笔的左右，另一台管笔的上下。两台都从对方那里取输入，其中一路反向。接得合适，纸上就会出现一个圆。操作员能一眼看见几百转的驱动过程中，两个输出有没有走散。

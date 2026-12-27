@@ -2,6 +2,8 @@
 
 [打开直线式求积仪](https://tmzncty.github.io/mechanical-computing-playground/#/planimeter) · [计算模型](../src/exhibits/planimeter/index.ts) · [检验用例](../tests/planimeter.test.ts)
 
+接着看[极式求积仪](polar-planimeter.md)。换成可以绕极点转动的支臂，铰点本身也可能围出面积。
+
 把“折角地块”退回起点，按一次“走一段”。描针向右走了十格，量轮却记下了 **−2**。先记住这个数，沿着其余五条边走完。轮子的总读数变成 **4.8**。乘上十格长的杆，得到 **48 平方格**。
 
 可以数格子核对。下半块宽十格、高三格，上半块宽六格、高三格。两块合起来，正好三十加十八。换成一片弯弯曲曲的湖面，分块就麻烦了，手上沿着岸线走一圈的动作却可以保留。

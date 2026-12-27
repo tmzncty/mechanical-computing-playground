@@ -4,6 +4,8 @@
 
 ## Next up
 
+- [x] Test the inside-pole correction and zero circle. Add a rewritable feedback bench with a paired numerical solver and link both to the continuous exhibits.
+
 - [x] Add a linear planimeter with signed rolling, explicit closure and a custom tracing surface. Make all 16 destinations reachable from the grouped home and shared menu.
 
 - [x] Connect the UCRL disk relation and circle-test setup to a tested bilingual feedback exhibit. Compare closure and radius at equal drive settings.
