@@ -1,14 +1,27 @@
 import {
-  connect, GAINS, INPUTS, LIMIT, PATCHES, patchFrame, runPatch, SOURCES, STEPS, WAVES,
-  type Cable, type Input, type Patch, type Run, type Source,
+  connect, feedbackPatch, GAINS, INPUTS, LIMIT, PATCHES, patchFrame, runPatch, SOURCES, STEPS, WAVES,
+  type Cable, type Patch, type Run, type Source,
 } from './index';
 import { fmt, transport, type Translate } from '../../ui/transport';
 
 type Preset = keyof typeof PATCHES;
-let preset: Preset | null = 'damped';
-let patch: Patch = PATCHES.damped;
-let cursor = STEPS;
-let plot: 'phase'|'time' = 'phase';
+interface Bench {
+  preset: Preset | null;
+  patch: Patch;
+  cursor: number;
+  plot: 'phase' | 'time';
+}
+
+function newBench(connected: boolean): Bench {
+  return {
+    preset: connected ? 'damped' : null,
+    patch: feedbackPatch(connected),
+    cursor: STEPS,
+    plot: 'phase',
+  };
+}
+const workbench = newBench(true);
+let illustration = newBench(true);
 const colors = {X:'#8aefce', Y:'#ffc66d', S:'#efa3dc', F:'#91c9fb', '1':'#d7dda6'};
 const labels = {dx:'X′',dy:'Y′',a:'A',b:'B'};
 const sign = (n:number) => n>0 ? '+'+n : String(n);
@@ -27,7 +40,7 @@ function wires(leads:Patch['leads']) {
   }).join('');
 }
 
-function scope(frame:ReturnType<typeof patchFrame>, t:Translate) {
+function scope(plot: Bench['plot'], frame:ReturnType<typeof patchFrame>, t:Translate) {
   const {points,current} = frame;
   const bound = Math.max(1, Math.ceil(Math.max(...points.flatMap(p=>[Math.abs(p.x),Math.abs(p.y)])) - 1e-7));
   const phase = plot==='phase';
@@ -52,7 +65,10 @@ function scope(frame:ReturnType<typeof patchFrame>, t:Translate) {
     </g>${phase?'':path('x')}${path('y')}</svg>`;
 }
 
-export function mountPatch(host: HTMLElement,t: Translate) {
+export function mountPatch(host: HTMLElement,t: Translate, entry?: 'damped'|'open-b', enteringRoute = true) {
+  // Loading the illustrated circuit must leave the visitor's own bench intact.
+  if (entry && enteringRoute) illustration = newBench(entry === 'damped');
+  const desk = entry ? illustration : workbench;
   const names = {
     circle:t('Circle','画圆'),damped:t('Damped spiral','阻尼螺旋'),
     driven:t('Function input','函数输入'),blank:t('Blank panel','空白面板'),
@@ -105,28 +121,28 @@ export function mountPatch(host: HTMLElement,t: Translate) {
   const outputs = host.querySelectorAll<HTMLButtonElement>('[data-output]');
   const inputs = host.querySelectorAll<HTMLButtonElement>('[data-input]');
   let source:Source|null = null;
-  let run:Run = runPatch(patch);
-  const controls = transport(find('.lab-transport'),t,n=>{cursor=n; draw();});
+  let run:Run = runPatch(desk.patch);
+  const controls = transport(find('.lab-transport'),t,n=>{desk.cursor=n; draw();});
   function draw() {
-    const frame = patchFrame(run,cursor);
+    const frame = patchFrame(run,desk.cursor);
     const {current:s,event} = frame;
-    const picture = scope(frame,t);
+    const picture = scope(desk.plot,frame,t);
     find('.lab-display').innerHTML = picture;
     find('.patch-mini').innerHTML = picture.replaceAll('scope-grid', 'mini-grid');
     find('.patch-meter').textContent = `X ${fmt(s.x)}   Y ${fmt(s.y)}   S ${fmt(s.sum)}`;
     find('.patch-event').textContent = `F = ${fmt(s.f)}   A = ${fmt(s.a)}   B = ${fmt(s.b)}   X′ = ${fmt(s.dx)}   Y′ = ${fmt(s.dy)}`
       + (event ? `   ΔX = ${fmt(event.deltaX)}   ΔY = ${fmt(event.deltaY)}` : '');
     find('.patch-limit').textContent = event?.exceeded ? t(`Stopped at ±${LIMIT}. Reduce the gain or reverse a feedback lead.`,`已越过 ±${LIMIT}，暂停计算。可调低倍率或反转反馈符号。`) : '';
-    controls.update(cursor,run.events.length);
+    controls.update(desk.cursor,run.events.length);
   }
   function panel(message?:string) {
-    presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===preset)));
-    plots.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plot===plot)));
+    presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===desk.preset)));
+    plots.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plot===desk.plot)));
     outputs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.output===source)));
-    select('#patch-x').value=String(patch.x0);
-    select('#patch-y').value=String(patch.y0);
-    select('#patch-f').value=patch.wave;
-    const {leads} = patch;
+    select('#patch-x').value=String(desk.patch.x0);
+    select('#patch-y').value=String(desk.patch.y0);
+    select('#patch-f').value=desk.patch.wave;
+    const {leads} = desk.patch;
     host.querySelector('.patch-panel svg')!.innerHTML = wires(leads);
     inputs.forEach((b,i)=>{
       const port=INPUTS[i], lead=leads[port];
@@ -145,20 +161,20 @@ export function mountPatch(host: HTMLElement,t: Translate) {
   }
   function replace(next:Patch, choice:Preset|null=null) {
     controls.stop();
-    patch=next;
-    preset=choice;
+    desk.patch=next;
+    desk.preset=choice;
     source=null;
-    const atEnd = cursor === run.events.length;
-    run=runPatch(patch);
-    cursor=(choice || atEnd) ? run.events.length : Math.min(cursor,run.events.length);
+    const atEnd = desk.cursor === run.events.length;
+    run=runPatch(desk.patch);
+    desk.cursor=(choice || atEnd) ? run.events.length : Math.min(desk.cursor,run.events.length);
     panel();
   }
   presets.forEach(b=>b.onclick=()=>{
     const id=b.dataset.preset as Preset;
-    plot=id==='driven'?'time':'phase';
+    desk.plot=id==='driven'?'time':'phase';
     replace(PATCHES[id],id);
   });
-  plots.forEach(b=>b.onclick=()=>{plot=b.dataset.plot as typeof plot;panel();});
+  plots.forEach(b=>b.onclick=()=>{desk.plot=b.dataset.plot as typeof desk.plot;panel();});
   outputs.forEach((b,i)=>b.onclick=()=>{controls.stop();source=source===SOURCES[i]?null:SOURCES[i];panel();});
   inputs.forEach((b,i)=>{
     const port=INPUTS[i];
@@ -168,14 +184,14 @@ export function mountPatch(host: HTMLElement,t: Translate) {
         panel(t('S cannot feed its own adder directly. Route it through an integrator first.','S 不能直接接回自己的加法器。先经过一个积分器。'));
         return;
       }
-      if (!source && !patch.leads[port]) return panel(t('Pick an output on the left first.','请先选左侧输出。'));
-      replace(connect(patch,port,source?{source,gain:patch.leads[port]?.gain??1}:null));
+      if (!source && !desk.patch.leads[port]) return panel(t('Pick an output on the left first.','请先选左侧输出。'));
+      replace(connect(desk.patch,port,source?{source,gain:desk.patch.leads[port]?.gain??1}:null));
     };
     const gain=select(`[data-gain="${port}"]`);
-    gain.onchange=()=>replace(connect(patch,port,{source:patch.leads[port]!.source,gain:Number(gain.value) as Cable['gain']}));
+    gain.onchange=()=>replace(connect(desk.patch,port,{source:desk.patch.leads[port]!.source,gain:Number(gain.value) as Cable['gain']}));
   });
-  select('#patch-x').onchange=()=>replace({...patch,x0:Number(select('#patch-x').value)});
-  select('#patch-y').onchange=()=>replace({...patch,y0:Number(select('#patch-y').value)});
-  select('#patch-f').onchange=()=>replace({...patch,wave:select('#patch-f').value as Patch['wave']});
+  select('#patch-x').onchange=()=>replace({...desk.patch,x0:Number(select('#patch-x').value)});
+  select('#patch-y').onchange=()=>replace({...desk.patch,y0:Number(select('#patch-y').value)});
+  select('#patch-f').onchange=()=>replace({...desk.patch,wave:select('#patch-f').value as Patch['wave']});
   panel();
 }

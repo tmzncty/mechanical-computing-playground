@@ -51,6 +51,12 @@ export function connect(patch: Patch, port: Input, cable: Cable | null): Patch {
   return next;
 }
 
+// Retain the adder and its A lead when B is open. The circle preset
+// bypasses the adder and would give a different wiring diagram.
+export function feedbackPatch(connected: boolean): Patch {
+  return connect(PATCHES.damped, 'b', connected ? PATCHES.damped.leads.b : null);
+}
+
 function read(patch: Patch, t: number, x: number, y: number) {
   const f = patch.wave === 'cos' ? Math.cos(t) : patch.wave === 'sin' ? Math.sin(t)
     : 2 / Math.PI * Math.asin(Math.sin(t));

@@ -1,6 +1,6 @@
 # Current Status
 
-Updated 2026-12-27 for the illustrated lake on top of `a31ae0b`.
+Updated 2026-12-27 for the illustrated feedback experiment on top of `abc18a0`.
 
 This file is the **current-state authority** for the repository. `ROADMAP.md` describes where the project should go; `IMPLEMENTATION_PLAN.md` is still useful as a dependency/design specification, but many of its checkboxes predate later implementation and must not be treated as the live task ledger.
 
@@ -13,6 +13,7 @@ This file is the **current-state authority** for the repository. `ROADMAP.md` de
 - GitHub Actions CI and a Pages deployment workflow.
 - Deterministic state/event/replay primitives under `src/core/`.
 - Golden carry fixtures under `fixtures/carry/`.
+- The second illustrated experiment at `#/feedback` draws the existing patch solver's XY trace on an illustrated scope. The two states open at `#/patch/damped` or `#/patch/open-b`, independently of the regular bench. Local verification includes 587 tests, 57 build modules and bilingual browser exercises. See [verification](docs/VERIFICATION.md).
 - The illustrated home links to a 50-edge linear planimeter preset at `#/planimeter/lake`. The art and grid share one outline. Local checks passed typecheck, 584 tests in 30 files, production build (56 modules) and bilingual Chromium exercises. See [verification](docs/VERIFICATION.md).
 - Polar and patch bench checks passed typecheck, 580 tests in 30 files, production build (55 modules), and bilingual Chromium exercises. See [verification](docs/VERIFICATION.md).
 - Gallery and planimeter verification on Node 24.24.0 passed typecheck, 558 tests in 28 files and a 49-module build. See [browser scope](docs/VERIFICATION.md).
