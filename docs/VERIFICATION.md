@@ -1,5 +1,13 @@
 # Verification record
 
+## 2026-12-27 — illustrated lake
+
+Base `a31ae0b95b2bf98aac1d57c3aa5201bfc7b591c4`. Node 24.24.0, unchanged dependencies. Typecheck, 584 tests in 30 files, production build (56 modules) and whitespace check passed. Four new cases verify closure, replay, signed area against the shoelace sum, both directions and all three wheel mounts.
+
+Local production preview in headless Chromium at 320, 390, 768, 1024, 1440 and 3840 CSS pixels in English and Chinese. Checked image loading, keyboard focus highlighting, 18 catalogue entries, entry from the artwork or button, selected preset, changing language after one edge, closure, reversal, mount changes, drawing retention, field selection, polar link and horizontal overflow. The browser exercises include emulated touch and do not certify physical devices.
+
+The original AI-generated illustration in `public/lake-desk.webp` is a fictional scene (P). It supplies no mechanical dimensions or historical evidence. The highlighted shoreline in `src/exhibits/planimeter/lake.ts` approximates occluded sections and clips the inlet at the frame. Its uniform scale is arbitrary. The signed area of 43.310376 square grid units is for this polygon alone.
+
 ## 2026-12-27 — polar correction and editable feedback
 
 Base `c9d78a9258d37d54a7f97d10e98747b86bce8663`. Local Node 24.24.0 / npm 11.21.3. Typecheck, **580 tests in 30 files**, production build (**55 modules**) and diff whitespace check passed. The 22 new cases cover linkage and wheel projection, both directions at three mounts on three paths, zero roll, closure and replay, paired RK4 against analytic solutions, signed feedback, invalid connections and display cutoffs.

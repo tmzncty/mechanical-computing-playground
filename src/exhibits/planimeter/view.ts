@@ -10,15 +10,22 @@ let zoomed = false;
 let target: Point = [7, 5];
 const fmt = (n: number) => (Math.abs(n) < 0.0005 ? 0 : n).toFixed(3);
 
-export function mountPlanimeter(host: HTMLElement, t: (en: string, zh: string) => string) {
+export function mountPlanimeter(host: HTMLElement, t: (en: string, zh: string) => string, enterLake = false) {
+  if (enterLake) {
+    if (mode === 'draw') draft = path;
+    mode = 'lake';
+    path = { ...path, vertices: SHAPES.lake, closed: true };
+    cursor = 0;
+  }
   const modes: Record<Mode,string> = {
-    field: t('L-shaped plot', '折角地块'), triangle: t('Triangle', '三角形'),
+    lake: t('Lake shore', '插画里的湖'), field: t('L-shaped plot', '折角地块'), triangle: t('Triangle', '三角形'),
     crossing: t('Figure eight', '交叉描线'), draw: t('Draw your own', '自己画'),
   };
   host.innerHTML = `<section class="pm-lab">
     <div class="pm-modes" role="group" aria-label="${t('Outline', '轮廓')}">
       ${Object.entries(modes).map(([key, name]) => `<button data-shape="${key}">${name}</button>`).join('')}
     </div>
+    <p id="pm-lake" hidden>${t('The picture shows a polar arm. Here a linear planimeter follows a simplified shoreline. Drag the slider to trace it, then reverse direction.', '画里摆的是极式求积仪。这里换用直线式，沿简化的湖岸走一圈。拖动滑杆描边，再试试反向。')}</p>
     <div class="pm-bench"><div>
       <div id="pm-tools" hidden><output id="pm-position"></output><button id="pm-zoom"></button></div>
       <svg id="pm-sheet" role="img" viewBox="0 0 600 320"></svg>
@@ -72,6 +79,7 @@ export function mountPlanimeter(host: HTMLElement, t: (en: string, zh: string) =
     sheet.innerHTML = plate(frame, path.closed ? path.vertices : [], t);
     sheet.classList.toggle('writable', writable);
     sheet.setAttribute('aria-label', current ? t('Tracer at ', '描针坐标 ') + [current.x, current.y].join(', ') : t('Empty sheet', '空白图纸'));
+    el('#pm-lake').hidden = mode !== 'lake';
     el('#pm-draw').hidden = !drawing;
     el('#pm-tools').hidden = !drawing;
     el('#pm-position').textContent = current ? `T (${current.x}, ${current.y})` : t('Place a point', '请落点');
@@ -128,7 +136,7 @@ export function mountPlanimeter(host: HTMLElement, t: (en: string, zh: string) =
     mode = b.dataset.shape as Mode;
     path = mode === 'draw' ? draft ?? { vertices: [], closed: false, mount: path.mount }
       : { ...path, vertices: SHAPES[mode], closed: true };
-    seek(size());
+    seek(mode === 'lake' ? 0 : size());
   });
   el('#pm-zoom').onclick = () => { zoomed = !zoomed; refresh(); };
   el('#pm-reset').onclick = () => seek(0);
