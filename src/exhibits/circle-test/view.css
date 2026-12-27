@@ -1,0 +1,32 @@
+.circle-lab { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.circle-lab a { color: var(--blue); }
+.ct-bench { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: clamp(18px,4vw,50px); }
+.ct-plot svg { display: block; width: 100%; background: #101c18; border: 1px solid #526359; border-radius: 8px; }
+.ct-key { font-size: .87rem; color: var(--muted); margin: 6px 0 14px; }
+.ct-cases, .ct-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-cases { margin-bottom: 20px; }
+.circle-lab button { margin: 0; background: #32291f; border: 1px solid var(--line); padding: 9px 11px; min-height: 42px; }
+.circle-lab button[aria-pressed=true], .ct-buttons button:last-child { color: #271b09; background: var(--gold); }
+.circle-lab button:disabled { opacity: .55; cursor: default; }
+.circle-lab :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.circle-lab input { width: 100%; margin: 4px 0 10px; height: 28px; accent-color: var(--gold); }
+#ct-progress { color: var(--gold); font-size: .9rem; }
+.ct-readings { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; color: var(--muted); font-size: .9rem; }
+.ct-readings strong { display: block; color: var(--gold); font-size: clamp(1rem,2vw,1.45rem); line-height: 1.4; }
+.ct-loop { background: #17140f; border-left: 3px solid #8dd5dc; padding: 14px; margin: 22px 0; }
+.ct-loop b { color: #8dd5dc; }
+.ct-loop div { margin-top: 6px; }
+.ct-explanation { font-size: 1.05rem; }
+.ct-log { overflow-x: auto; }
+.ct-log table { width: 100%; text-align: right; border-collapse: collapse; }
+.ct-log :is(th,td) { border-bottom: 1px solid var(--line); padding: 6px; white-space: nowrap; }
+@media (max-width: 780px) {
+  .ct-bench { grid-template-columns: minmax(0,1fr); }
+  .ct-cases button { flex: 1; padding: 6px 3px; font-size: .88rem; }
+  .ct-cases small { display: block; }
+  .ct-buttons button { padding: 6px; flex: 1 0 auto; font-size: .87rem; }
+}
+.ct-cases button small { color: inherit; }
+.ct-discs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; font-size: .91rem; }
+.ct-discs svg { display: block; width: 126px; max-width: 100%; margin: 4px auto; }
+.ct-contacts small { display: block; margin-top: 10px; color: var(--muted); }
