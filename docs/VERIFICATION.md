@@ -1,5 +1,11 @@
 # Verification record
 
+## 2026-12-27 — grouped navigation and linear planimeter
+
+Base `e0a3e39c819b0ffeebeadf413d5f253db588eb0c`. Local Node 24.24.0 / npm 11.21.3, unchanged dependencies. Typecheck, **558 tests in 28 files**, production build (**49 modules**) and whitespace check passed. Ten new cases include midpoint integration of normal motion, independent signed polygon area, closed and open paths, contact geometry, reversed and crossing outlines, trace integrity and boundary validation.
+
+Headless Chromium checked the production build in English and Chinese at 360, 390 and 1440 CSS pixels. Each run compared all 16 home and menu links, visited each route, checked horizontal page overflow and tested Escape. The planimeter checks included synthetic touch taps in the enlarged sheet, mouse drag, coordinate entry, undo, closure, signed reversal, mount change, slider keys, draft retention and language/route transitions. Rechecked circle-test behavior and independent single-integrator progress in all six combinations. No console or page errors observed. These checks do not cover physical devices, every existing control, real wheel slip, or remote deployment.
+
 ## 2026-12-27 — paired integrators and the UCRL circle test
 
 Based on `ea044b4ff9e21f47ef40dba4bd781d8c9ab75443`. Local Node 24.24.0 / npm 11.21.3, unchanged lockfile. Typecheck, **548 tests in 27 files** and production build (**44 modules**) passed. The 10 new cases compare 360 advances against a global solution, check contact direction, independent landmarks, radial bounds and closure, and cover rewind, JSON round trips, malformed traces and invalid settings.

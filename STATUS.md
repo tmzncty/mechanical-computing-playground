@@ -1,6 +1,6 @@
 # Current Status
 
-Updated 2026-12-27 for the UCRL circle test, based on the integrated division and carry tree at `ea044b4`.
+Updated 2026-12-27 for the gallery and linear planimeter on top of the UCRL circle test at `e0a3e39`.
 
 This file is the **current-state authority** for the repository. `ROADMAP.md` describes where the project should go; `IMPLEMENTATION_PLAN.md` is still useful as a dependency/design specification, but many of its checkboxes predate later implementation and must not be treated as the live task ledger.
 
@@ -13,6 +13,7 @@ This file is the **current-state authority** for the repository. `ROADMAP.md` de
 - GitHub Actions CI and a Pages deployment workflow.
 - Deterministic state/event/replay primitives under `src/core/`.
 - Golden carry fixtures under `fixtures/carry/`.
+- Gallery and planimeter verification on Node 24.24.0 passed typecheck, 558 tests in 28 files and a 49-module build. See [browser scope](docs/VERIFICATION.md).
 - The 2026-12-27 tree passed typecheck, all 548 tests in 27 files, production build (44 modules) and six local Chromium cases. See [verification](docs/VERIFICATION.md).
 - The 2026-12-12 integrated source tree passed clean install, typecheck, all 538 tests in 26 files, and production build (41 modules) on Node 24.24.0; see `docs/VERIFICATION.md` for scope.
 - Fresh 2026-09-13 combined-tree verification on Node 22.23.2: clean install, typecheck, all 525 tests across 25 files, and production build (40 modules) pass. Chromium passes 86 Space-ownership cases (72 actual-input / 14 synthetic), four Carry/Controlled-Key workflows, and four repeated-crank/direct/Controlled-Key/Carry workflows in English/Chinese at 1440px/390px. Exact local scope, production-asset identity and separately scoped historical checkpoints are retained in `docs/VERIFICATION.md`; these local checks do not certify deployment or later remote CI.
@@ -48,11 +49,14 @@ Remote CI run `33437862103` passed for the previous operator-division checkpoint
 - generic continuous integrator with independent/input/integrated quantities, P/M inspection interval, ordered observation/advance events, safe numeric validation, and action-derived replay binding actions, cycle ownership, ordered events and final state;
 - continuous-flow teaching chain with explicit adder relation, tracer-output boundary, and fixture-derived fail-closed replay;
 - paired integrator trace with simultaneous output updates, contact offsets, nominal ratios, per-step changes, radius range and distance to the starting point;
+- linear planimeter with a constrained pivot, signed translation and rotation contributions, explicit closing edge, and replay checked against the input path;
 - shared mechanism core and trace/replay support.
 
 These are not all historical geometric reconstructions. Several intentionally model functional behavior only.
 
 ### Exhibits / public UI already present
+
+- grouped home and shared bilingual directory with 16 destinations, including [the linear planimeter](research/linear-planimeter.md) at `#/planimeter`. The interactive drawing supports pointer or coordinate input, enlargement, undo, edge replay, three wheel positions and reversal.
 
 The current browser shell contains non-empty routes or views for:
 

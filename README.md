@@ -2,6 +2,10 @@
 
 **Live exhibit:** <https://tmzncty.github.io/mechanical-computing-playground/> · 机械计算游乐场
 
+[直线式求积仪](https://tmzncty.github.io/mechanical-computing-playground/#/planimeter) · [画圆试验](https://tmzncty.github.io/mechanical-computing-playground/#/circle-test) · [数轮进位](https://tmzncty.github.io/mechanical-computing-playground/#/visible-carry) · [手摇反向传播](https://tmzncty.github.io/mechanical-computing-playground/#/hand-crank-backprop)
+
+首页按连续量与轨迹、算术与数轮、操作与校验、程序与史料分区。展品目录可在任意页面打开，按 Esc 收起。
+
 > 目标不是做“复古计算器皮肤”，而是让人看见：**一个数学操作究竟怎样被齿轮、拨轮、棘轮、进位机构、曲柄、按键、位架和连续机械量做出来。**
 
 ## 项目目标
@@ -211,6 +215,8 @@ machines/<name>/
 `#/controls` 展示一个不承担数值运算、却保护运算正确性的 P/M 机制：原位允许设定；开始曲柄周期时先锁住设定，再释放曲柄；运转中修改设定会被拒绝；完成后曲柄回到原位并重新开放设定。页面下方另以带来源边界的资料卡比较 Thomas 模式/计数/归零、Odhner 曲柄原位锁、Felt 取消与进位张力释放、Turck 按键即时驱动及 Pascaline 补数边界；这些资料不把通用事件顺序冒充为历史复原。来源地图：[`research/control-and-zeroing-source-map.md`](research/control-and-zeroing-source-map.md)。
 
 ### Continuous Mechanical Integration
+
+**直线式求积仪**　打开 `#/planimeter`，沿折角地块走一圈。量轮先倒转两格，绕完却净滚了 4.8 格。换个轮位再试，看看哪一段的滚距变了。也可以自己落点、用手指描线或输入坐标，闭合后反向复测。[《地界走了一圈，轮子量到了什么？》](research/linear-planimeter.md) 从轮心位移推导滚距，并解释交叉轮廓的面积为何可能抵消。
 
 `#/continuous` 把两个输入量的加法关系、独立坐标推进、积分贡献与描迹输出做成可单步、可重放的 P/M 检查链。Smithsonian 组件记录只支持历史部件角色；本仓的连接、数值和停格式顺序不是 Bush Differential Analyzer 的几何或真实时序。研究入口：[`research/differential-analyzer.md`](research/differential-analyzer.md)。
 

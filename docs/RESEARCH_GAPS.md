@@ -95,6 +95,8 @@ No scalar automation or efficiency ranking is planned.
 
 ## Priority 6 — Continuous mechanical computing
 
+The [linear planimeter](../research/linear-planimeter.md) now separates rail motion, arm rotation and signed wheel roll. An identified instrument, its scale, calibration procedure and operator error data are still open. The horizontal guide and three wheel positions belong to the P/M model.
+
 Current state: a tested ideal continuous integrator and P/M flow expose addition, integration, coordinate advance, and tracing. Smithsonian input, adder, integrator, tracer, and frontlash records remain separate H/E1 component roles; the directly inspected Bush–Caldwell 1931 pp. 1898–1902 add an H/E1 application/checking layer and problem-specific Figures 1–3 without turning them into construction geometry.
 
 The [UCRL circle test](../research/circle-test.md) adds a separate 1952 H/E1 record for contact displacement, scaling and two-integrator wiring. Its P/M gain contrasts supply no measured backlash data. Keep the following MIT gaps open.
