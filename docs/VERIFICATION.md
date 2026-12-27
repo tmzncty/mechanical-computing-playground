@@ -1,5 +1,13 @@
 # Verification record
 
+## 2026-12-27 — paired integrators and the UCRL circle test
+
+Based on `ea044b4ff9e21f47ef40dba4bd781d8c9ab75443`. Local Node 24.24.0 / npm 11.21.3, unchanged lockfile. Typecheck, **548 tests in 27 files** and production build (**44 modules**) passed. The 10 new cases compare 360 advances against a global solution, check contact direction, independent landmarks, radial bounds and closure, and cover rewind, JSON round trips, malformed traces and invalid settings.
+
+Local headless Chromium loaded the production build under the Project Pages base. English and Chinese at 360, 390 and 1440 px all passed. Checks covered the home and single-integrator links, quarter and end positions, switching gains at fixed drive, native range keys, Space, log length, route history, independent single-integrator progress, language switching, and horizontal page overflow. No console or page errors observed. No claim of remote CI or deployment in this record.
+
+The two added gain pairs are teaching examples. The tests verify the stated ideal equations, not physical error magnitudes or a historical machine's accuracy.
+
 ## 2026-12-12 — non-zero remainder and Visible Carry on the current main
 
 Integrated the division candidate at `f42b46f1ddf9d13b76afed66346c44faf2d7974f` with main `b1ac04a80d1415cc0c144565c5fec840ba4ba509`, which already contains the Visible Carry keyboard ownership and ferroelectric-memory research updates. Git merged the source automatically; only STATUS and this verification record needed conflict resolution. Both scoped September receipts remain below.

@@ -1,6 +1,6 @@
 # Current Status
 
-Last reconciled on 2026-12-12 while integrating the non-zero-remainder division lesson alongside the previously adopted Visible Carry keyboard ownership, fixed-multiplicand repeated-crank lesson and Controlled-Key recovery workbench.
+Updated 2026-12-27 for the UCRL circle test, based on the integrated division and carry tree at `ea044b4`.
 
 This file is the **current-state authority** for the repository. `ROADMAP.md` describes where the project should go; `IMPLEMENTATION_PLAN.md` is still useful as a dependency/design specification, but many of its checkboxes predate later implementation and must not be treated as the live task ledger.
 
@@ -13,6 +13,7 @@ This file is the **current-state authority** for the repository. `ROADMAP.md` de
 - GitHub Actions CI and a Pages deployment workflow.
 - Deterministic state/event/replay primitives under `src/core/`.
 - Golden carry fixtures under `fixtures/carry/`.
+- The 2026-12-27 tree passed typecheck, all 548 tests in 27 files, production build (44 modules) and six local Chromium cases. See [verification](docs/VERIFICATION.md).
 - The 2026-12-12 integrated source tree passed clean install, typecheck, all 538 tests in 26 files, and production build (41 modules) on Node 24.24.0; see `docs/VERIFICATION.md` for scope.
 - Fresh 2026-09-13 combined-tree verification on Node 22.23.2: clean install, typecheck, all 525 tests across 25 files, and production build (40 modules) pass. Chromium passes 86 Space-ownership cases (72 actual-input / 14 synthetic), four Carry/Controlled-Key workflows, and four repeated-crank/direct/Controlled-Key/Carry workflows in English/Chinese at 1440px/390px. Exact local scope, production-asset identity and separately scoped historical checkpoints are retained in `docs/VERIFICATION.md`; these local checks do not certify deployment or later remote CI.
 - The separate division candidate's local verification (`docs/VERIFICATION.md`, 2026-09-14 UTC+8) adds the division contrast to main `dea32e0`: Windows Node 24.11.1 / npm 11.6.2 clean install, typecheck, all 520 tests across 25 files, production build (40 modules), and diff check pass. Four actual English/Chinese × desktop/narrow Chromium cases pass all 112 primary division-event advances plus keyboard/focus, stable status, scenario/reset and route/language persistence checks. The desktop-English case additionally passes bounded cross-exhibit isolation checks. These local checks do not certify remote Node 22 CI or deployment. Earlier repeated-crank/Controlled-Key verification remains separately recorded.
@@ -46,6 +47,7 @@ Remote CI run `33437862103` passed for the previous operator-division checkpoint
 - typed output-contract profiles separating identified register-only/printing objects, primary total/subtotal patent semantics, and Difference Engine persistent-output roles;
 - generic continuous integrator with independent/input/integrated quantities, P/M inspection interval, ordered observation/advance events, safe numeric validation, and action-derived replay binding actions, cycle ownership, ordered events and final state;
 - continuous-flow teaching chain with explicit adder relation, tracer-output boundary, and fixture-derived fail-closed replay;
+- paired integrator trace with simultaneous output updates, contact offsets, nominal ratios, per-step changes, radius range and distance to the starting point;
 - shared mechanism core and trace/replay support.
 
 These are not all historical geometric reconstructions. Several intentionally model functional behavior only.
@@ -64,6 +66,7 @@ The current browser shell contains non-empty routes or views for:
 - Curta;
 - interactive Analytical Engine P/M information flow for `(ab+c)d`, with Store/Mill/card roles, intermediate `p/q`, output, stepping, and fixture-derived hardened replay that rejects alternate-fixture substitution and adversarial trace shape changes;
 - interactive continuous mechanical integration workbench with A/B inputs, explicit sum, coordinate/integral phases, tracer output, stepping, reset, and a link to the documented frontlash responsibility;
+- bilingual `#/circle-test` with a scrubber, contact diagrams and equal-drive comparisons based on [UCRL-1717](research/circle-test.md). The two altered gain pairs are pedagogical, separate from MIT/Bush evidence;
 - bilingual mechanical-error-control comparison preserving distinct Thomas, Odhner/Talamini, and Bush source/problem/control boundaries;
 - bilingual arithmetic-work comparison showing what operators choose/repeat/shift/correct/request versus what mechanisms represent/execute/retain across four existing scenarios;
 - bilingual four-track source atlas exposing what each Difference Engine No. 2, Bush Differential Analyzer, Curta or Analytical Engine source supports and does not establish, including access-host and inspected-page metadata;

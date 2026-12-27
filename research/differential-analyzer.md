@@ -2,6 +2,8 @@
 
 **Checked: 2026-09-02**
 
+For a separately sourced machine, see [UCRL's circle test](circle-test.md). Sorensen's 1952 Figs. 9 and 19 support the local disk relation and a specific paired test on that analyzer. They do not establish MIT shaft routing or dimensions.
+
 ## Question
 
 What do the original MIT/Bush record and surviving catalogued components establish; what is the mathematical integration relation; and what discrete ordering exists only so this browser can inspect a continuous process?

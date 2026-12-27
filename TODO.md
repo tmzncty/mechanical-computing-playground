@@ -4,6 +4,8 @@
 
 ## Next up
 
+- [x] Connect the UCRL disk relation and circle-test setup to a tested bilingual feedback exhibit. Compare closure and radius at equal drive settings.
+
 - [ ] Migrate new/edited research notes to the two-axis policy in `docs/EVIDENCE_POLICY.md`; do not extend the old A–D scale into new domains.
 - [x] Add a direct-multiplication functional model based on the Steiger / Millionaire source map in `research/multiplication-mechanisms.md`.
 - [x] Extend the multiplication comparison so it contrasts **operator-supplied repetition** with **mechanically encoded multiplication-table selection**.

@@ -268,7 +268,7 @@ Do not invent a new instruction set.
 
 # Track R6 — Continuous mechanical computing
 
-**Status: minimal integrator exists; historical/source layer is thin.**
+**Status** — Single-integrator flow and the [paired UCRL circle test](research/circle-test.md) are implemented. The latter connects the signed disk offset to a closed feedback loop. Measured error models and MIT-specific geometry remain open.
 
 Start from Smithsonian's mechanical integrator / differential analyzer material and distinguish:
 

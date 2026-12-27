@@ -214,6 +214,8 @@ machines/<name>/
 
 `#/continuous` 把两个输入量的加法关系、独立坐标推进、积分贡献与描迹输出做成可单步、可重放的 P/M 检查链。Smithsonian 组件记录只支持历史部件角色；本仓的连接、数值和停格式顺序不是 Bush Differential Analyzer 的几何或真实时序。研究入口：[`research/differential-analyzer.md`](research/differential-analyzer.md)。
 
+**[画圆试验](https://tmzncty.github.io/mechanical-computing-playground/#/circle-test)**　让两台积分器各管笔的一个方向。先选“一慢一快”，看笔尖在第 30 格去了哪里，再按“到终点”。接缝合上了，半径也一直相等吗？[《用一支笔检查两台积分器》](research/circle-test.md) 对读 1952 年 UCRL 报告图 9 与图 19，解释盘心换向、计数器初值和两路反馈。后两组倍率是教学对照。
+
 跨机器查看“数字和控制在哪里、由什么动作推进”：[`docs/REPRESENTATION_AND_PROTOCOL.md`](docs/REPRESENTATION_AND_PROTOCOL.md)。
 
 ### Computation Before Bits / 比特之前的计算
