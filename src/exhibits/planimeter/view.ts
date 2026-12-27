@@ -55,7 +55,7 @@ export function mountPlanimeter(host: HTMLElement, t: (en: string, zh: string) =
     'P/M · 理想直线式求积仪。长度以格为单位，采样点之间按直线计算。多绕一圈会多算一次，反向的环会抵消。底色只提示轮廓，不代表各处的计数。')}</p>
     <a href="https://www.icmc.usp.br/pessoas/szani/sma332/material/PlanimetersCalculusRevised.pdf#page=3">Leise · Fig. 2 ↗</a> ·
     <a href="https://github.com/tmzncty/mechanical-computing-playground/blob/main/research/linear-planimeter.md">${t('Derivation', '公式推导')}</a> ·
-    <a href="#/circle-test">${t('Try the circle test', '去画圆试验')}</a></section>`;
+    <a href="#/polar">${t('Compare the polar planimeter','对照极式求积仪')}</a> · <a href="#/circle-test">${t('Try the circle test', '去画圆试验')}</a></section>`;
   const el = (s: string) => host.querySelector<HTMLElement>(s)!;
   const sheet = host.querySelector<SVGSVGElement>('#pm-sheet')!;
   const slider = host.querySelector<HTMLInputElement>('#pm-range')!;

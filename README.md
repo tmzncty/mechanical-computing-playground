@@ -2,7 +2,7 @@
 
 **Live exhibit:** <https://tmzncty.github.io/mechanical-computing-playground/> · 机械计算游乐场
 
-[直线式求积仪](https://tmzncty.github.io/mechanical-computing-playground/#/planimeter) · [画圆试验](https://tmzncty.github.io/mechanical-computing-playground/#/circle-test) · [数轮进位](https://tmzncty.github.io/mechanical-computing-playground/#/visible-carry) · [手摇反向传播](https://tmzncty.github.io/mechanical-computing-playground/#/hand-crank-backprop)
+[模拟计算实验台](https://tmzncty.github.io/mechanical-computing-playground/#/patch) · [极式求积仪](https://tmzncty.github.io/mechanical-computing-playground/#/polar) · [直线式求积仪](https://tmzncty.github.io/mechanical-computing-playground/#/planimeter) · [画圆试验](https://tmzncty.github.io/mechanical-computing-playground/#/circle-test) · [数轮进位](https://tmzncty.github.io/mechanical-computing-playground/#/visible-carry) · [手摇反向传播](https://tmzncty.github.io/mechanical-computing-playground/#/hand-crank-backprop)
 
 首页按连续量与轨迹、算术与数轮、操作与校验、程序与史料分区。展品目录可在任意页面打开，按 Esc 收起。
 
@@ -215,6 +215,10 @@ machines/<name>/
 `#/controls` 展示一个不承担数值运算、却保护运算正确性的 P/M 机制：原位允许设定；开始曲柄周期时先锁住设定，再释放曲柄；运转中修改设定会被拒绝；完成后曲柄回到原位并重新开放设定。页面下方另以带来源边界的资料卡比较 Thomas 模式/计数/归零、Odhner 曲柄原位锁、Felt 取消与进位张力释放、Turck 按键即时驱动及 Pascaline 补数边界；这些资料不把通用事件顺序冒充为历史复原。来源地图：[`research/control-and-zeroing-source-map.md`](research/control-and-zeroing-source-map.md)。
 
 ### Continuous Mechanical Integration
+
+**模拟计算实验台**　打开 `#/patch`，试试[拔掉一根线，螺旋为什么变成了圆？](research/patch-bench.md) 左边选输出，右边选输入。两台积分器、一只加法器和函数源共用同一块面板。可以改倍率、换初值，在 XY 轨迹和两条时间曲线之间切换。
+
+**极式求积仪**　打开 `#/polar`，把极点从圈外移到圈内。观察量轮、铰点和校正量，再试半径 5、轮位 2 的零圆。[量轮没转，面积从哪儿来？](research/polar-planimeter.md) 对读 Amsler 手册和 1911 年的面积推导。
 
 **直线式求积仪**　打开 `#/planimeter`，沿折角地块走一圈。量轮先倒转两格，绕完却净滚了 4.8 格。换个轮位再试，看看哪一段的滚距变了。也可以自己落点、用手指描线或输入坐标，闭合后反向复测。[《地界走了一圈，轮子量到了什么？》](research/linear-planimeter.md) 从轮心位移推导滚距，并解释交叉轮廓的面积为何可能抵消。
 

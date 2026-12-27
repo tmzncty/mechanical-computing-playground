@@ -33,6 +33,9 @@ import './direct-multiplier.css';
 import { mountPlanimeter } from './exhibits/planimeter/view';
 import { bindMenu, gallery, navigation } from './ui/gallery';
 import './ui/gallery.css';
+import { mountPolar } from './exhibits/polar/view';
+import { mountPatch } from './exhibits/patch/view';
+import './ui/workshop.css';
 
 type Locale = 'en' | 'zh';
 type Copy = { en: string; zh: string };
@@ -800,6 +803,22 @@ function render() {
   else if (path === '/curta') curta();
   else if (path === '/analytical-engine') analytical();
   else if (path === '/continuous') continuous();
+  else if (path === '/patch') {
+    shell(
+      { en: 'Wire an analog computer', zh: '给模拟计算机接线' },
+      { en: 'Two integrators, one summer and a signal source. Unplug B and watch the spiral turn into a circle.', zh: '两台积分器、一个加法器、一个函数源。先点右边的 B 拔掉反馈线，看看螺旋会变成什么。' },
+      '<div id="patch"></div>',
+    );
+    mountPatch(document.getElementById('patch')!, t);
+  }
+  else if (path === '/polar') {
+    shell(
+      { en: 'When the wheel reads zero', zh: '量轮没转，面积就为零吗？' },
+      { en: 'Move the fixed pole from outside to inside a circle of radius 3. Compare the wheel reading and corrected area.', zh: '让极式求积仪沿半径 3 的圆走一圈。把极点从圈外挪到圈内，比较量轮读数和校正后的面积。' },
+      '<div id="polar"></div>',
+    );
+    mountPolar(document.getElementById('polar')!, t);
+  }
   else if (path === '/planimeter') {
     shell(
       { en: 'Measure a field by its edge', zh: '沿着地界量面积' },

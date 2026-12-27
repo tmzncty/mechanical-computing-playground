@@ -1,5 +1,11 @@
 # Verification record
 
+## 2026-12-27 — polar correction and editable feedback
+
+Base `c9d78a9258d37d54a7f97d10e98747b86bce8663`. Local Node 24.24.0 / npm 11.21.3. Typecheck, **580 tests in 30 files**, production build (**55 modules**) and diff whitespace check passed. The 22 new cases cover linkage and wheel projection, both directions at three mounts on three paths, zero roll, closure and replay, paired RK4 against analytic solutions, signed feedback, invalid connections and display cutoffs.
+
+Local production preview in headless Chromium, English and Chinese at 360, 390 and 1440 CSS pixels. Checked 18 home/menu links and route widths. Exercised touch-emulated unplug/reconnect, negative gain, algebraic-loop rejection, initial values, range stop, changing waveforms, pausing and switching displays, language and route retention. Checked polar readouts including zero roll, reversal, wheel changes and keyboard completion. Repeated the linear planimeter and circle-test regressions. No page or console errors observed. Synthetic browser input does not establish real handset behavior or historical device precision.
+
 ## 2026-12-27 — grouped navigation and linear planimeter
 
 Base `e0a3e39c819b0ffeebeadf413d5f253db588eb0c`. Local Node 24.24.0 / npm 11.21.3, unchanged dependencies. Typecheck, **558 tests in 28 files**, production build (**49 modules**) and whitespace check passed. Ten new cases include midpoint integration of normal motion, independent signed polygon area, closed and open paths, contact geometry, reversed and crossing outlines, trace integrity and boundary validation.
